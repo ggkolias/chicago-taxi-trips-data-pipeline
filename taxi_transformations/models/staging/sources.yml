@@ -1,0 +1,46 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw data from external sources
+    database: gcp-project-id
+    schema: raw
+    tables:
+      - name: taxi_trips_raw
+        description: Raw Chicago Taxi Trips data ingested from public dataset
+        columns:
+          - name: unique_key
+            description: Unique identifier for each trip
+          - name: taxi_id
+            description: Identifier for the taxi vehicle
+          - name: trip_start_timestamp
+            description: Start time of the trip
+          - name: trip_end_timestamp
+            description: End time of the trip
+          - name: trip_seconds
+            description: Duration of trip in seconds
+          - name: trip_miles
+            description: Distance of trip in miles
+          - name: fare
+            description: Base fare amount
+          - name: tips
+            description: Tip amount
+          - name: tolls
+            description: Tolls amount
+          - name: extras
+            description: Extra charges
+          - name: trip_total
+            description: Total trip cost
+          - name: payment_type
+            description: Payment method used
+          - name: company
+            description: Taxi company name
+          - name: pickup_latitude
+            description: Pickup location latitude
+          - name: pickup_longitude
+            description: Pickup location longitude
+          - name: dropoff_latitude
+            description: Dropoff location latitude
+          - name: dropoff_longitude
+            description: Dropoff location longitude
+

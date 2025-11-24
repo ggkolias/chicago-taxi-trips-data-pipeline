@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: mart_daily_performance
+    description: |
+      Daily performance metrics aggregated by company and payment type.
+      
+      **Purpose**: Provide daily aggregated performance metrics for business intelligence dashboards
+      and reporting. This mart enables analysis of revenue, trip volumes, and operational efficiency
+      by company and payment method.
+      
+      **Use Cases**:
+      - Business performance dashboards
+      - Revenue analysis by company
+      - Payment method trend analysis
+      - Operational efficiency monitoring
+      
+      **Key Columns**:
+      - `trip_date`, `company`, `payment_type`: Dimension columns
+      - `total_trips`, `total_revenue`: Volume and revenue metrics
+      - `avg_fare`, `avg_trip_cost`: Average cost metrics
+      - `avg_trip_distance`, `avg_trip_duration_minutes`: Operational metrics
+      - `total_tips`, `avg_tip_percentage`: Tip analysis
+      - `unique_taxis`: Fleet utilization
+      - `revenue_per_hour`: Revenue efficiency metric
+    columns:
+      - name: trip_date
+        description: Date of the trips
+        tests:
+          - not_null
+      - name: company
+        description: Taxi company name
+      - name: payment_type
+        description: Payment method used
+      - name: total_trips
+        description: Total number of trips
+        tests:
+          - not_null
+      - name: total_revenue
+        description: Total revenue for the day
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: avg_fare
+        description: Average fare amount
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: avg_trip_distance
+        description: Average trip distance in miles
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: avg_trip_duration_minutes
+        description: Average trip duration in minutes
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: payment_type
+        description: Payment method used
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Cash', 'Credit Card', 'Mobile', 'Prcard', 'Unknown', 'No Charge', 'Dispute']

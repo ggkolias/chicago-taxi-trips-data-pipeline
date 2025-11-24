@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_taxi_trips
+    description: |
+      Cleaned and standardized taxi trips data from raw layer.
+      
+      **Purpose**: Transform raw taxi trip data into a clean, standardized format suitable for analytics.
+      This model serves as the foundation for all downstream data marts and analytics.
+      
+      **Key Transformations**:
+      - Filters invalid records (null timestamps, negative values)
+      - Extracts date and time components for time-based analysis
+      - Calculates derived metrics (average speed, cost per mile, tip percentage)
+      
+      **Key Columns**:
+      - `unique_key`: Primary key for each trip
+      - `trip_start_timestamp`, `trip_end_timestamp`: Trip timing
+      - `trip_start_date`, `trip_start_hour`, `trip_start_day_of_week`: Time dimensions
+      - `avg_speed_mph`, `cost_per_mile`, `tip_percentage`: Calculated metrics
+      - `company`, `payment_type`: Business dimensions
+    columns:
+      - name: unique_key
+        description: Unique identifier for each trip
+        tests:
+          - unique
+          - not_null
+      - name: trip_start_timestamp
+        description: Start time of the trip
+        tests:
+          - not_null
+      - name: trip_end_timestamp
+        description: End time of the trip
+        tests:
+          - not_null
+      - name: trip_seconds
+        description: Duration of trip in seconds
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                inclusive: true
+      - name: trip_miles
+        description: Distance of trip in miles
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: fare
+        description: Base fare amount
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: trip_total
+        description: Total trip cost
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+      - name: payment_type
+        description: Payment method used
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Cash', 'Credit Card', 'Mobile', 'Prcard', 'Unknown', 'No Charge', 'Dispute']
+      - name: company
+        description: Taxi company name
+        tests:
+          - not_null
