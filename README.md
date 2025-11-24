@@ -250,6 +250,7 @@ After starting Airflow (see Step 7), configure the GCP connection:
 
 ```bash
 source venv/bin/activate
+export AIRFLOW_HOME=$(pwd)/airflow
 airflow connections add google_cloud_default \
   --conn-type google_cloud_platform \
   --conn-extra '{"key_path": "/absolute/path/to/your/service-account-key.json", "project": "your-project-id", "scope": "https://www.googleapis.com/auth/cloud-platform"}'
